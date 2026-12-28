@@ -57,7 +57,7 @@ func (c ProjectCommand) Items(arg, data string) (items []alfred.Item, err error)
 				clientName = client.Name
 			}
 
-			if entry.IsActive() && alfred.FuzzyMatches(entry.Name+clientName, arg) {
+			if entry.IsActive() && fuzzyMatches(entry.Name+clientName, arg) {
 				projectCfg.Project = &entry.ID
 
 				item := alfred.Item{

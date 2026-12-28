@@ -268,7 +268,7 @@ func createReportItems(
 					entryTitle := desc
 					newCfg.EntryTitle = &entryTitle
 
-					if alfred.FuzzyMatches(entryTitle, arg) {
+					if fuzzyMatches(entryTitle, arg) {
 						item := alfred.Item{
 							Title:    entryTitle,
 							Subtitle: formatDuration(entry.total),
@@ -300,7 +300,7 @@ func createReportItems(
 				newCfg.Project = &project.id
 				dlog.Printf("checking if '%s' fuzzyMatches '%s'", arg, projectName)
 
-				if alfred.FuzzyMatches(projectName, arg) {
+				if fuzzyMatches(projectName, arg) {
 					item := alfred.Item{
 						Title:    projectName,
 						Subtitle: formatDuration(project.total),
