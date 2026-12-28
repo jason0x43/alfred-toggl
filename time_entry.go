@@ -62,7 +62,7 @@ func (c TimeEntryCommand) Items(arg, data string) (items []alfred.Item, err erro
 		toStart := cfg.ToStart
 		if toStart.Pid == 0 {
 			for _, proj := range cache.Account.Projects {
-				if proj.IsActive() && alfred.FuzzyMatches(proj.Name, arg) {
+				if proj.IsActive() && fuzzyMatches(proj.Name, arg) {
 					toStart.Pid = proj.ID
 					item := alfred.Item{
 						UID:          fmt.Sprintf("%s.project.%d", workflow.BundleID(), proj.ID),
@@ -138,7 +138,7 @@ func (c TimeEntryCommand) Items(arg, data string) (items []alfred.Item, err erro
 
 	var filtered []toggl.TimeEntry
 	for _, entry := range entries {
-		if alfred.FuzzyMatches(entry.Description, arg) {
+		if fuzzyMatches(entry.Description, arg) {
 			filtered = append(filtered, entry)
 		}
 	}
@@ -598,7 +598,7 @@ func timeEntryItems(entry *toggl.TimeEntry, query string) (items []alfred.Item, 
 					clientName = client.Name
 				}
 
-				if proj.IsActive() && alfred.FuzzyMatches(proj.Name+clientName, name) {
+				if proj.IsActive() && fuzzyMatches(proj.Name+clientName, name) {
 					updateEntry := entry.Copy()
 
 					if entry.Pid != nil && *entry.Pid == proj.ID {
@@ -655,7 +655,7 @@ func timeEntryItems(entry *toggl.TimeEntry, query string) (items []alfred.Item, 
 			}
 
 			for _, tag := range cache.Account.Tags {
-				if alfred.FuzzyMatches(tag.Name, tagName) {
+				if fuzzyMatches(tag.Name, tagName) {
 					item := alfred.Item{
 						Title:        tag.Name,
 						Autocomplete: tag.Name,

@@ -52,7 +52,7 @@ func (c TagCommand) Items(arg, data string) (items []alfred.Item, err error) {
 		tagCfg := tagCfg{}
 
 		for _, entry := range cache.Account.Tags {
-			if alfred.FuzzyMatches(entry.Name, arg) {
+			if fuzzyMatches(entry.Name, arg) {
 				tagCfg.Tag = &entry.ID
 
 				items = append(items, alfred.Item{

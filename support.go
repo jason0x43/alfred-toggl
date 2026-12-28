@@ -399,3 +399,22 @@ func (b byMatchID) Swap(i, j int) {
 func (b byMatchID) Less(i, j int) bool {
 	return b[i].id < b[j].id
 }
+
+// fuzzyMatches checks user-entered names and descriptions by rune.
+// go-alfred's matcher reads the first byte of a query as a character.
+func fuzzyMatches(value, query string) bool {
+	if query == "" {
+		return true
+	}
+
+	remaining := []rune(strings.ToLower(query))
+	for _, r := range strings.ToLower(value) {
+		if r == remaining[0] {
+			remaining = remaining[1:]
+			if len(remaining) == 0 {
+				return true
+			}
+		}
+	}
+	return false
+}
